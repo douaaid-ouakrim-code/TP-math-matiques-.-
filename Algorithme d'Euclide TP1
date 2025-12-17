@@ -1,0 +1,30 @@
+#include <stdio.h>
+
+int main() {
+    int a, b, reste, a_init, b_init;
+
+    // 🔹 Lecture des deux nombres
+    // On demande à l'utilisateur de saisir deux entiers
+    printf("Entrer le premier nombre : ");
+    scanf("%d", &a);
+    printf("Entrer le deuxieme nombre : ");
+    scanf("%d", &b);
+
+    // 🔹 Sauvegarde des valeurs initiales pour les afficher à la fin
+    a_init = a;
+    b_init = b;
+
+    // 🔹 Début de l'algorithme d'Euclide
+    // Tant que le reste n'est pas nul, on continue les divisions successives
+    while (b != 0) {
+        reste = a % b;  // Calcul du reste de la division de a par b
+        printf("%d = %d * (%d) + %d\n", a, b, a / b, reste);
+        a = b;           // On remplace a par b
+        b = reste;       // On remplace b par le reste
+    }
+
+    // 🔹 Quand b devient 0, le PGCD est la dernière valeur non nulle de a
+    printf("\nLe PGCD de %d et %d est : %d\n", a_init, b_init, a);
+
+    return 0;
+}
